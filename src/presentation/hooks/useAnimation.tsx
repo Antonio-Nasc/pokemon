@@ -38,11 +38,8 @@ export const useAnimation = () => {
   };
 
   return {
-    // Properties
     animatedOpacity,
     animatedTop,
-
-    // Methods
     fadeIn,
     fadeOut,
     startMovingTopPosition,

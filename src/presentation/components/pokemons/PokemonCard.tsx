@@ -1,9 +1,10 @@
 import {Image, Pressable, StyleSheet, View} from 'react-native';
 import {Pokemon} from '../../../domain/entities/pokemon';
 import {Card, Text} from 'react-native-paper';
+import {FadeInImage} from '../ui/FadeInImage';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { RootStackParams } from '../../navigator/StackNavigator';
-import { FadeInImage } from '../ui/FadeInImage';
+import { Formatter } from '../../../config/helpers/formatter';
 
 interface Props {
   pokemon: Pokemon;
@@ -21,7 +22,7 @@ export const PokemonCard = ({pokemon}: Props) => {
     >
       <Card style={[styles.cardContainer, {backgroundColor: pokemon.color}]}>
         <Text style={styles.name} variant="bodyLarge" lineBreakMode="middle">
-          {pokemon.name}
+          {Formatter.capitalize(pokemon.name)}
           {'\n#' + pokemon.id}
         </Text>
 
